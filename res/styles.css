@@ -572,6 +572,7 @@ button, .btn {
     width: auto;
     margin-left: 20rem;
     margin-right: 20rem;
+    z-index: 3;
 }
 
 .container {
