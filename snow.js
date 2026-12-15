@@ -1,19 +1,19 @@
 (() => {
   // ====== CONFIG: modifica questi valori ======
   const CONFIG = {
-    count: 150,          // numero di fiocchi
-    minSize: 1,          // raggio minimo (px)
-    maxSize: 4,          // raggio massimo (px)
-    minSpeed: 30,        // velocità minima (px al secondo)
-    maxSpeed: 120,       // velocità massima (px al secondo)
-    maxAngle: 5,         // gradi massimi di inclinazione rispetto alla verticale (+/-)
-    color: "255,255,255",// colore RGB
+    count: 150, // numero di fiocchi
+    minSize: 1, // raggio minimo (px)
+    maxSize: 4, // raggio massimo (px)
+    minSpeed: 30, // velocità minima (px al secondo)
+    maxSpeed: 120, // velocità massima (px al secondo)
+    maxAngle: 5, // gradi massimi di inclinazione rispetto alla verticale (+/-)
+    color: "255,255,255", // colore RGB
     minOpacity: 0.4,
     maxOpacity: 0.9,
-    blur: 0,             // sfocatura bordo fiocco (0 = nitido)
+    blur: 0, // sfocatura bordo fiocco (0 = nitido)
     zIndex: 2,
-    clickThrough: true,  // true = non blocca i click sul sito
-    sizeAffectsSpeed: false // true = i fiocchi grandi cadono più veloci
+    clickThrough: true, // true = non blocca i click sul sito
+    sizeAffectsSpeed: false, // true = i fiocchi grandi cadono più veloci
   };
   // ============================================
 
@@ -21,11 +21,13 @@
   Object.assign(canvas.style, {
     position: "fixed",
     top: 0,
+
     left: 0,
     width: "100%",
+
     height: "100%",
     zIndex: CONFIG.zIndex,
-    pointerEvents: CONFIG.clickThrough ? "none" : "auto"
+    pointerEvents: CONFIG.clickThrough ? "none" : "auto",
   });
   document.body.appendChild(canvas);
   const ctx = canvas.getContext("2d");
@@ -39,6 +41,7 @@
     canvas.height = h * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
+
   window.addEventListener("resize", resize);
   resize();
 
@@ -48,7 +51,8 @@
     const size = rand(CONFIG.minSize, CONFIG.maxSize);
     let speed = rand(CONFIG.minSpeed, CONFIG.maxSpeed);
     if (CONFIG.sizeAffectsSpeed) {
-      const t = (size - CONFIG.minSize) / ((CONFIG.maxSize - CONFIG.minSize) || 1);
+      const t =
+        (size - CONFIG.minSize) / (CONFIG.maxSize - CONFIG.minSize || 1);
       speed = CONFIG.minSpeed + t * (CONFIG.maxSpeed - CONFIG.minSpeed);
     }
     const angle = (rand(-CONFIG.maxAngle, CONFIG.maxAngle) * Math.PI) / 180;
@@ -58,7 +62,7 @@
       size,
       vx: Math.sin(angle) * speed,
       vy: Math.cos(angle) * speed,
-      opacity: rand(CONFIG.minOpacity, CONFIG.maxOpacity)
+      opacity: rand(CONFIG.minOpacity, CONFIG.maxOpacity),
     };
   };
 
