@@ -3,6 +3,8 @@
 	import type { LayoutProps } from './$types';
 	import '../app.css';
 
+	import Navbar from '#lib/components/Navbar.svelte';
+
 	let { children }: LayoutProps = $props();
 </script>
 
@@ -10,4 +12,5 @@
 	<link rel="icon" href={favicon} />
 </svelte:head>
 
+<Navbar />
 {@render children()}
